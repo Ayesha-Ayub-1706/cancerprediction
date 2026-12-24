@@ -1,92 +1,213 @@
-# 🩺 Cancer Severity Score Prediction
 
-A Machine Learning project that predicts the **Cancer Severity Score** using patient health and lifestyle factors. The project includes data preprocessing, exploratory data analysis (EDA), visualization, feature selection, and a Linear Regression model.
+# OncoMetric — Cancer Severity Prediction
 
-## 📌 Project Overview
+A full-stack machine learning web application that predicts numerical cancer severity scores based on five cancer-related risk factors.
 
-This project analyzes a global cancer patient dataset to identify the factors influencing cancer severity. Various visualizations and statistical analyses were performed before building a predictive model.
+Built using Django REST Framework, React, and Linear Regression.
 
-## 🚀 Features
+## Project Overview
 
-- Data cleaning and preprocessing
-- Exploratory Data Analysis (EDA)
-- Correlation analysis
-- Data visualization using Matplotlib & Seaborn
-- Feature selection
-- Linear Regression model
-- Model evaluation using:
-  - Mean Absolute Error (MAE)
-  - Mean Squared Error (MSE)
-  - Root Mean Squared Error (RMSE)
-  - R² Score
+OncoMetric integrates a trained machine learning model with a full-stack web application. Users can register, log in, generate predictions, and review their previous prediction records through a personalized dashboard.
 
-## 📊 Features Used
+## Key Features
 
-- Smoking
-- Genetic Risk
-- Air Pollution
-- Alcohol Use
-- Obesity Level
+- User registration and authentication
+- JWT-based authentication
+- Interactive analytics dashboard
+- Machine learning-based severity score prediction
+- Prediction history stored in a database
+- User profile with registered account details
+- Model performance metrics
+- Responsive and customized user interface
 
-### 🎯 Target Variable
+## Machine Learning Model
 
-- Target Severity Score
+**Algorithm:** Linear Regression
 
-## 🛠️ Tech Stack
+**Problem Type:** Regression
 
+**Target Variable:** Target_Severity_Score
+
+### Input Features
+
+| Feature | Range |
+|---|---|
+| Smoking | 0–10 |
+| Genetic Risk | 0–10 |
+| Air Pollution | 0–10 |
+| Alcohol Use | 0–10 |
+| Obesity Level | 0–10 |
+
+### Model Performance
+
+| Evaluation Metric | Value |
+|---|---:|
+| R² Score | 0.7853 |
+| Mean Absolute Error (MAE) | 0.4799 |
+| Mean Squared Error (MSE) | 0.3050 |
+| Root Mean Squared Error (RMSE) | 0.5523 |
+| Test Samples | 10,000 |
+
+The model explains approximately 78.53% of the variance in the target variable on the test dataset.
+
+## Technology Stack
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML & CSS
+- Axios
+- React Router
+- Lucide React
+
+### Backend
 - Python
+- Django
+- Django REST Framework
+- Simple JWT
+- SQLite
+
+### Machine Learning
+- Scikit-learn
 - Pandas
 - NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+- Joblib
+- Linear Regression
 
-## 📂 Project Structure
+## System Architecture
 
-```
-├── Cancerprediction.ipynb
-├── global_cancer_patients_2015_2024.csv
+User → React Frontend → Django REST API → ML Model
+
+The backend authenticates users, processes input features, generates predictions, and stores prediction records in the database.
+
+## Project Structure
+
+```text
+Cancer-Severity-Prediction/
+│
+├── backend/
+│   └── cancer_project/
+│       ├── accounts/
+│       ├── predictions/
+│       ├── cancer_project/
+│       ├── model_artifacts/
+│       │   ├── cancer_severity_model.pkl
+│       │   └── feature_names.pkl
+│       └── manage.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Predict.jsx
+│   │   │   ├── PredictionHistory.jsx
+│   │   │   └── Profile.jsx
+│   │   ├── App.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── package-lock.json
+│
+├── .gitignore
 └── README.md
 ```
 
-## 📈 Machine Learning Workflow
+## API Endpoints
 
-1. Load Dataset
-2. Data Exploration
-3. Handle Missing Values
-4. Visualize Data
-5. Correlation Analysis
-6. Feature Selection
-7. Train-Test Split
-8. Train Linear Regression Model
-9. Evaluate Model Performance
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/accounts/register/ | Register a user |
+| POST | /api/accounts/login/ | Authenticate user |
+| POST | /api/accounts/token/refresh/ | Refresh access token |
+| GET | /api/accounts/profile/ | Retrieve user profile |
+| PUT | /api/accounts/profile/ | Update user profile |
+| POST | /api/predictions/predict/ | Generate prediction |
+| GET | /api/predictions/history/ | Retrieve prediction history |
+| GET | /api/predictions/stats/ | Retrieve dashboard statistics |
 
-## ▶️ How to Run
+## Installation and Setup
 
-1. Clone this repository.
-2. Install the required libraries:
+### 1. Clone the Repository
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Cancer-Severity-Prediction
 ```
 
-3. Place the dataset (`global_cancer_patients_2015_2024.csv`) in the project folder.
-4. Open `Cancerprediction.ipynb` in Jupyter Notebook.
-5. Run all cells.
+### 2. Backend Setup
 
-## 📌 Future Improvements
+```bash
+cd backend
+python -m venv venv
+```
 
-- Try advanced regression models (Random Forest, XGBoost)
-- Hyperparameter tuning
-- Feature engineering
-- Deploy the model using Flask or Streamlit
-- Build an interactive web application
+Activate the virtual environment on Windows:
 
-## 👩‍💻 Author
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-**Ayesha Ayub**
+Install the required dependencies using your requirements.txt file.
 
----
+```bash
+pip install -r requirements.txt
+```
 
-⭐ If you found this project helpful, consider giving it a star!
+Navigate to the Django project:
+
+```bash
+cd cancer_project
+python manage.py migrate
+python manage.py runserver
+```
+
+Backend URL:
+http://127.0.0.1:8000/
+
+### 3. Frontend Setup
+
+Open a separate terminal from the project root.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+http://localhost:5173/
+
+## How It Works
+
+1. The user registers and logs into the application.
+2. JWT authentication verifies the user.
+3. The user enters five risk factor values.
+4. The backend passes the inputs to the trained ML model.
+5. The model generates a numerical severity score.
+6. The prediction is saved in the database.
+7. The user can review previous predictions in the history section.
+
+## Future Improvements
+
+- Compare additional regression algorithms
+- Add model explainability using SHAP
+- Implement automatic JWT token refreshing
+- Improve prediction visualization
+- Deploy the application to a cloud platform
+- Add more comprehensive automated testing
+
+## Disclaimer
+
+This project is developed for educational and research demonstration purposes. The predicted scores are based on patterns learned from the training dataset and are not clinically validated medical assessments. This application should not be used for medical diagnosis or treatment decisions.
+
+## Author
+
+Ayesha Ayub Shaik
+
+B.Tech Computer Science and Engineering
+
+Interested in Artificial Intelligence, Machine Learning, Data Science, and Generative AI.
+
+- GitHub: https://github.com/Ayesha-Ayub-1706
