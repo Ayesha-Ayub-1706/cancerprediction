@@ -179,6 +179,32 @@ npm run dev
 Frontend URL:
 http://localhost:5173/
 
+## Application Screenshots
+
+### Login Page
+![Login](screenshots/LoginPage.png)
+![Registration](screenshots/Registration.png)
+
+### Analytics Dashboard
+![Dashboard](screenshots/Dashboard1.png)
+![Dashboard](screenshots/Dashboard2.png)
+
+### Prediction Module
+![Prediction](screenshots/NewPrediction1.png)
+![Prediction](screenshots/NewPrediction2.png)
+
+### Prediction History
+![History](screenshots/PredictionHistory.png)
+
+### User Profile
+![Profile](screenshots/UserProfile.png)
+
+## System Architecture
+
+![Architecture](screenshots/architecture.png)
+
+
+
 ## How It Works
 
 1. The user registers and logs into the application.
